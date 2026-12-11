@@ -66,7 +66,6 @@
       <button class="side-btn is-active" data-tab="overview">Overview</button>
       <button class="side-btn" data-tab="cms">Konten Web</button>
       <button class="side-btn" data-tab="products">Kelola Biji & Produk</button>
-      <button class="side-btn" data-tab="orders">Pesanan Masuk</button>
       <button class="side-btn" data-tab="leads">Prospek Suplai B2B</button>
     </nav>
     <div class="side-foot">
@@ -86,12 +85,12 @@
     <section class="panel is-active" id="tab-overview">
       <div class="kpi-grid">
         <div class="kpi"><div class="kpi__lbl">Total Produk</div><div class="kpi__val" id="kpiProducts">0</div></div>
-        <div class="kpi"><div class="kpi__lbl">Pesanan Masuk</div><div class="kpi__val" id="kpiOrders">0</div></div>
         <div class="kpi"><div class="kpi__lbl">Prospek Suplai</div><div class="kpi__val" id="kpiLeads">0</div></div>
-        <div class="kpi"><div class="kpi__lbl">Nilai Pesanan</div><div class="kpi__val" id="kpiRevenue">Rp 0</div></div>
+        <div class="kpi"><div class="kpi__lbl">Alur Order</div><div class="kpi__val" style="font-size:18px;">WhatsApp</div></div>
+        <div class="kpi"><div class="kpi__lbl">Status CMS</div><div class="kpi__val" style="font-size:18px;">Aktif</div></div>
       </div>
       <div class="card">
-        <h2>Pesanan & Prospek Terbaru</h2>
+        <h2>Prospek Terbaru</h2>
         <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Perubahan yang disimpan di halaman ini langsung terlihat saat membuka kembali website utama.</p>
         <div id="overviewRecent"></div>
       </div>
@@ -141,13 +140,6 @@
       </div>
     </section>
 
-    <section class="panel" id="tab-orders">
-      <div class="card">
-        <h2>Daftar Pesanan Pelanggan</h2>
-        <table><thead><tr><th>ID</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th></tr></thead><tbody id="admOrdBody"></tbody></table>
-      </div>
-    </section>
-
     <section class="panel" id="tab-leads">
       <div class="card">
         <h2>Permintaan Suplai & Sampel B2B</h2>
@@ -184,10 +176,9 @@
 
     let content = loadJSON('bk_content', DEFAULT_CONTENT);
     let products = loadJSON('bk_products', DEFAULT_PRODUCTS);
-    let orders = loadJSON('bk_orders', []);
     let leads = loadJSON('bk_leads', []);
 
-    const titles = { overview: 'Overview Dashboard', cms: 'Pengaturan Konten Web', products: 'Kelola Biji & Produk', orders: 'Pesanan Masuk', leads: 'Prospek Suplai B2B' };
+    const titles = { overview: 'Overview Dashboard', cms: 'Pengaturan Konten Web', products: 'Kelola Biji & Produk', leads: 'Prospek Suplai B2B' };
     document.getElementById('sideNav').onclick = e => {
       const btn = e.target.closest('.side-btn');
       if (!btn) return;
@@ -199,14 +190,11 @@
     };
 
     function renderAll() {
-      const rev = orders.reduce((s, o) => s + Number(o.total || 0), 0);
       document.getElementById('kpiProducts').textContent = products.length;
-      document.getElementById('kpiOrders').textContent = orders.length;
       document.getElementById('kpiLeads').textContent = leads.length;
-      document.getElementById('kpiRevenue').textContent = rp(rev);
-      document.getElementById('overviewRecent').innerHTML = orders.length || leads.length
-        ? `<p style="font-size:14px;">Terdapat <strong>${orders.length} pesanan</strong> dan <strong>${leads.length} permintaan suplai B2B</strong> tersimpan.</p>`
-        : '<p style="font-size:14px;color:var(--muted);">Belum ada pesanan atau prospek masuk.</p>';
+      document.getElementById('overviewRecent').innerHTML = leads.length
+        ? `<p style="font-size:14px;">Terdapat <strong>${leads.length} permintaan suplai B2B</strong> tersimpan.</p>`
+        : '<p style="font-size:14px;color:var(--muted);">Belum ada prospek masuk.</p>';
 
       document.getElementById('cmsBrand').value = content.brandName;
       document.getElementById('cmsTag').value = content.heroTag;
@@ -219,10 +207,6 @@
       document.getElementById('admProdBody').innerHTML = products.map((p, idx) => `
         <tr><td><strong>${p.name}</strong></td><td>${p.cat}</td><td>${rp(p.price)}</td><td><button class="btn--danger" onclick="delProd(${idx})">Hapus</button></td></tr>
       `).join('');
-
-      document.getElementById('admOrdBody').innerHTML = orders.map(o => `
-        <tr><td>${o.id}</td><td><strong>${o.customer}</strong><br><span style="color:var(--muted)">${o.wa}</span></td><td>${o.items}</td><td>${rp(o.total)}</td><td><span class="pill">${o.status}</span></td></tr>
-      `).join('') || '<tr><td colspan="5" style="color:var(--muted)">Belum ada pesanan masuk.</td></tr>';
 
       document.getElementById('admLeadBody').innerHTML = leads.map(l => `
         <tr><td>${l.date}</td><td><strong>${l.name}</strong><br><span style="color:var(--muted)">${l.wa}</span></td><td>${l.type}</td><td>${l.budget}</td><td>${l.note}</td></tr>

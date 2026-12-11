@@ -151,7 +151,7 @@
     .field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
     .field label { font-size: 14px; font-weight: 600; }
     .field input, .field select, .field textarea { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-field); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 14px; color: var(--ink-dark); }
-    .field textarea { min-height: 96px; resize: vertical; }
+    .field textarea { min-height: 96px; resize: none; }
     .b2b-notes h2 { font-size: clamp(40px, 3.6vw, 52px); line-height: 1.08; margin-bottom: var(--space-4); }
     .b2b-notes p { color: var(--muted-dark); margin-bottom: var(--space-6); max-width: 52ch; }
     .b2b-list { list-style: none; display: grid; gap: var(--space-3); border-top: 1px solid var(--border-light); padding-top: var(--space-5); font-size: 15px; }
@@ -162,13 +162,6 @@
     .footer h3 { font-family: var(--font-body); font-size: 15px; font-weight: 700; margin-bottom: var(--space-3); color: var(--accent-warm); }
     .footer__bot { padding-top: var(--space-5); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-light); flex-wrap: wrap; gap: var(--space-3); }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: var(--backdrop); z-index: 90; display: none; justify-content: flex-end; }
-    .drawer-backdrop.is-open { display: flex; }
-    .drawer { width: 100%; max-width: 440px; background: var(--surface); height: 100%; padding: var(--space-6); display: flex; flex-direction: column; overflow-y: auto; }
-    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-light); margin-bottom: var(--space-4); }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-light); }
-    .qty-ctrl { display: flex; align-items: center; gap: var(--space-2); }
-    .qty-btn { min-width: 44px; min-height: 44px; border-radius: 6px; border: 1px solid var(--border-field); font-weight: 700; }
     .toast { position: fixed; bottom: var(--space-6); right: var(--space-6); background: var(--bg-dark); color: var(--ink-light); padding: var(--space-3) var(--space-5); border-radius: 8px; font-size: 14px; z-index: 120; display: none; border: 1px solid var(--accent-warm); }
     .toast.is-show { display: block; }
 
@@ -210,8 +203,7 @@
         <a href="#penawaran">Suplai Kafe</a>
       </nav>
       <div class="nav__actions">
-        <a href="admin.html" class="btn btn--ghost-light">Panel Admin</a>
-        <button type="button" class="btn btn--copper" id="openCartBtn">Keranjang <span class="cart-badge" id="cartCount">0</span></button>
+        <a href="admin.html" class="btn btn--copper">Panel Admin</a>
       </div>
     </div>
   </header>
@@ -308,25 +300,10 @@
         <div><h3>Navigasi</h3><ul><li><a href="#beranda">Beranda</a></li><li><a href="#alur">Alur Supply</a></li><li><a href="#katalog">Katalog Biji</a></li><li><a href="admin.html">Panel Admin (CMS)</a></li></ul></div>
         <div><h3>Roastery & Kontak</h3><p id="footAddr">Jl. Cihampelas No. 112, Bandung</p><p id="footWa">WhatsApp: +62 811-2233-4455</p><p>Buka Setiap Hari: 08.00 - 20.00 WIB</p></div>
       </div>
-      <div class="footer__bot"><span>© 2026 Bumi Kopi.</span><span>Paket Premium: Storefront & Panel Admin CMS</span></div>
+      <div class="footer__bot"><span>© 2026 Bumi Kopi.</span><span>Paket Medium: Storefront & Panel Admin CMS</span></div>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" id="cartBackdrop">
-    <div class="drawer">
-      <div class="drawer__head"><h3 style="font-size:26px;">Keranjang Belanja</h3><button type="button" id="closeCartBtn" aria-label="Tutup keranjang" style="min-width:44px;min-height:44px;font-size:20px;">✕</button></div>
-      <div id="cartItems" style="flex:1;"></div>
-      <div style="padding-top:16px;border-top:1px solid var(--border-light);margin-top:16px;">
-        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:16px;"><span>Total</span><span id="cartTotal">Rp 0</span></div>
-        <form id="checkoutForm">
-          <div class="field"><label for="ordName">Nama Penerima</label><input type="text" id="ordName" required placeholder="Nama Anda"></div>
-          <div class="field"><label for="ordWa">No. WhatsApp</label><input type="tel" id="ordWa" required placeholder="0812-xxxx-xxxx"></div>
-          <div class="field"><label for="ordAddr">Alamat Pengiriman</label><input type="text" id="ordAddr" required placeholder="Alamat lengkap"></div>
-          <button type="submit" class="btn btn--copper" style="width:100%;">Konfirmasi Pesanan</button>
-        </form>
-      </div>
-    </div>
-  </div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -341,7 +318,7 @@
     ];
     const loadJSON=(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb;}catch{return fb;}};
     const saveJSON=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-    let content=loadJSON('bk_content',DEFAULT_CONTENT),products=loadJSON('bk_products',DEFAULT_PRODUCTS),orders=loadJSON('bk_orders',[]),leads=loadJSON('bk_leads',[]),cart=[],activeCat='all';
+    let content=loadJSON('bk_content',DEFAULT_CONTENT),products=loadJSON('bk_products',DEFAULT_PRODUCTS),leads=loadJSON('bk_leads',[]),activeCat='all';
     const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
     const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('is-show');setTimeout(()=>el.classList.remove('is-show'),2800);};
     if(sessionStorage.getItem('bk_promo_closed')==='1')promoNotif.classList.add('is-hidden');
@@ -350,18 +327,19 @@
     function renderProducts(){
       const q=searchProd.value.toLowerCase();
       const f=products.filter(p=>(activeCat==='all'||p.cat===activeCat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
-      prodGrid.innerHTML=f.map(p=>`<article class="prod-row"><div class="prod-row__img"><span class="prod-row__cat">${p.cat}</span><img src="${p.img}" alt="${p.name}"></div><div class="prod-row__body"><div><h3 class="prod-row__title">${p.name}</h3><p class="prod-row__desc">${p.desc}</p></div><div><select class="prod-row__var" id="var-${p.id}" aria-label="Pilih varian ${p.name}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="prod-row__foot"><span class="prod-row__price">${rp(p.price)}</span><button type="button" class="btn btn--copper" onclick="addToCart(${p.id})">+ Keranjang</button></div></div></div></article>`).join('')||'<p>Kopi tidak ditemukan.</p>';
+      prodGrid.innerHTML=f.map(p=>`<article class="prod-row"><div class="prod-row__img"><span class="prod-row__cat">${p.cat}</span><img src="${p.img}" alt="${p.name}"></div><div class="prod-row__body"><div><h3 class="prod-row__title">${p.name}</h3><p class="prod-row__desc">${p.desc}</p></div><div><select class="prod-row__var" id="var-${p.id}" aria-label="Pilih varian ${p.name}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="prod-row__foot"><span class="prod-row__price">${rp(p.price)}</span><button type="button" class="btn btn--copper" onclick="orderViaWa(${p.id})">Pesan via WA</button></div></div></div></article>`).join('')||'<p>Kopi tidak ditemukan.</p>';
     }
-    window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const v=(document.getElementById('var-'+id)||{}).value||'Reguler';const ex=cart.find(c=>c.id===id&&c.variant===v);if(ex)ex.qty++;else cart.push({id:p.id,name:p.name,price:p.price,variant:v,qty:1});renderCart();toast(p.name+' masuk keranjang');};
-    function renderCart(){cartCount.textContent=cart.reduce((s,c)=>s+c.qty,0);cartTotal.textContent=rp(cart.reduce((s,c)=>s+c.price*c.qty,0));if(!cart.length){cartItems.innerHTML='<p style="color:var(--muted-dark);padding:20px 0;">Keranjang masih kosong.</p>';return;}cartItems.innerHTML=cart.map((c,i)=>`<div class="cart-item"><div><strong style="font-size:14px;display:block;">${c.name}</strong><span style="font-size:12px;color:var(--muted-dark);">${c.variant} - ${rp(c.price)}</span></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="chgQty(${i},-1)">-</button><span>${c.qty}</span><button type="button" class="qty-btn" onclick="chgQty(${i},1)">+</button></div></div>`).join('');}
-    window.chgQty=(i,d)=>{cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();};
-    openCartBtn.onclick=()=>cartBackdrop.classList.add('is-open');
-    closeCartBtn.onclick=()=>cartBackdrop.classList.remove('is-open');
-    checkoutForm.onsubmit=e=>{e.preventDefault();if(!cart.length)return toast('Keranjang kosong.');orders.unshift({id:'BK-'+String(Date.now()).slice(-5),customer:ordName.value,wa:ordWa.value,address:ordAddr.value,items:cart.map(c=>`${c.name} (${c.variant}) x${c.qty}`).join(', '),total:cart.reduce((s,c)=>s+c.price*c.qty,0),status:'Baru',date:new Date().toLocaleDateString('id-ID')});saveJSON('bk_orders',orders);cart=[];renderCart();e.target.reset();cartBackdrop.classList.remove('is-open');toast('Pesanan tersimpan ke Panel Admin.');};
+    window.orderViaWa=id=>{
+      const p=products.find(x=>x.id===id);if(!p)return;
+      const v=(document.getElementById('var-'+id)||{}).value||'Reguler';
+      const digits=(content.footWa||'6281122334455').replace(/\D/g,'').replace(/^0/,'62');
+      const msg=encodeURIComponent(`Halo ${content.brandName}, saya ingin memesan *${p.name}* (${v}) - ${rp(p.price)}. Mohon info total & rekening pembayaran.`);
+      window.open(`https://wa.me/${digits}?text=${msg}`,'_blank','noopener');
+    };
     leadForm.onsubmit=e=>{e.preventDefault();leads.unshift({id:'LD-'+String(Date.now()).slice(-4),name:leadName.value,wa:leadWa.value,type:leadType.value,budget:leadBudget.value||'-',note:leadNote.value||'-',date:new Date().toLocaleDateString('id-ID')});saveJSON('bk_leads',leads);e.target.reset();toast('Permintaan sampel terkirim!');};
     catTabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#catTabs .tab').forEach(t=>t.classList.remove('is-active'));b.classList.add('is-active');activeCat=b.dataset.cat;renderProducts();};
     searchProd.oninput=renderProducts;
-    applyContent();renderProducts();renderCart();
+    applyContent();renderProducts();
   </script>
 </body>
 </html>
