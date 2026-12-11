@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin (CMS) — Bumi Kopi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#F5EFE9; --surface:#FFFFFF; --ink:#1E1612; --muted:#66584E; --accent:#3D2314; --gold:#B45309; --border:#E4D9CE; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; }
+    h1,h2,h3,.serif { font-family:'Playfair Display',Georgia,serif; }
+    button { font-family:inherit; cursor:pointer; border:none; background:none; }
+    a { color:inherit; text-decoration:none; }
+
+    .sidebar { width:260px; background:var(--accent); color:#fff; padding:24px 18px; display:flex; flex-direction:column; gap:24px; flex-shrink:0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; padding:0 8px; }
+    .brand__mark { width:36px; height:36px; border-radius:10px; background:#fff; color:var(--accent); display:grid; place-items:center; font-family:'Playfair Display',serif; font-size:18px; }
+    .side-nav { display:grid; gap:6px; }
+    .side-btn { text-align:left; padding:11px 14px; border-radius:10px; color:rgba(255,255,255,.78); font-size:14px; font-weight:600; transition:.15s; }
+    .side-btn:hover { background:rgba(255,255,255,.1); color:#fff; }
+    .side-btn.is-active { background:#fff; color:var(--accent); }
+    .side-foot { margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+    .back-link { display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,.14); color:#fff; font-size:13px; font-weight:600; }
+
+    .main { flex:1; padding:28px 34px; overflow-y:auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:26px; flex-wrap:wrap; }
+    .topbar h1 { font-size:28px; }
+    .badge-live { background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:700; }
+
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:26px; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
+    .kpi__lbl { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+    .kpi__val { font-size:26px; font-weight:700; color:var(--accent); margin-top:6px; }
+
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:22px; }
+    .card h2 { font-size:21px; margin-bottom:16px; }
+    .panel { display:none; }
+    .panel.is-active { display:block; }
+
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+    .field label { font-size:13px; font-weight:600; }
+    .field input,.field select,.field textarea { padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:14px; background:#FBF8F5; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border-radius:999px; font-size:13.5px; font-weight:600; }
+    .btn--primary { background:var(--accent); color:#fff; }
+    .btn--outline { border:1px solid var(--border); background:#fff; color:var(--ink); }
+    .btn--danger { background:#FEE2E2; color:#991B1B; padding:6px 12px; border-radius:8px; font-size:12px; }
+
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th,td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { font-size:12px; text-transform:uppercase; color:var(--muted); }
+    .pill { display:inline-block; padding:3px 10px; border-radius:99px; font-size:11.5px; font-weight:700; background:#FEF3C7; color:#92400E; }
+    .toast { position:fixed; bottom:24px; right:24px; background:var(--ink); color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; display:none; z-index:99; }
+    .toast.is-show { display:block; }
+
+    @media (max-width:920px) { body{flex-direction:column;} .sidebar{width:100%;} .kpi-grid{grid-template-columns:repeat(2,1fr);} .form-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand__mark">BK</span><span>Bumi Kopi CMS</span></div>
+    <nav class="side-nav" id="sideNav">
+      <button class="side-btn is-active" data-tab="overview">Overview</button>
+      <button class="side-btn" data-tab="cms">Konten Web</button>
+      <button class="side-btn" data-tab="products">Kelola Biji & Produk</button>
+      <button class="side-btn" data-tab="orders">Pesanan Masuk</button>
+      <button class="side-btn" data-tab="leads">Prospek Suplai B2B</button>
+    </nav>
+    <div class="side-foot">
+      <a href="index.html" class="back-link">← Lihat Website</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Overview Dashboard</h1>
+        <p style="font-size:13.5px;color:var(--muted);">Kelola konten roastery, katalog biji kopi, pesanan, dan prospek suplai kafe.</p>
+      </div>
+      <span class="badge-live">CMS Terhubung ke Storefront</span>
+    </div>
+
+    <section class="panel is-active" id="tab-overview">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi__lbl">Total Produk</div><div class="kpi__val" id="kpiProducts">0</div></div>
+        <div class="kpi"><div class="kpi__lbl">Pesanan Masuk</div><div class="kpi__val" id="kpiOrders">0</div></div>
+        <div class="kpi"><div class="kpi__lbl">Prospek Suplai</div><div class="kpi__val" id="kpiLeads">0</div></div>
+        <div class="kpi"><div class="kpi__lbl">Nilai Pesanan</div><div class="kpi__val" id="kpiRevenue">Rp 0</div></div>
+      </div>
+      <div class="card">
+        <h2>Pesanan & Prospek Terbaru</h2>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Perubahan yang disimpan di halaman ini langsung terlihat saat membuka kembali website utama.</p>
+        <div id="overviewRecent"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-cms">
+      <div class="card">
+        <h2>Edit Konten Landing Page</h2>
+        <form id="cmsForm">
+          <div class="form-grid">
+            <div class="field"><label>Nama Brand</label><input type="text" id="cmsBrand"></div>
+            <div class="field"><label>Badge Hero</label><input type="text" id="cmsTag"></div>
+          </div>
+          <div class="field"><label>Teks Notifikasi Promo</label><input type="text" id="cmsPromo"></div>
+          <div class="field"><label>Judul Utama (Hero H1)</label><input type="text" id="cmsTitle"></div>
+          <div class="field"><label>Subjudul Hero</label><textarea id="cmsSubtitle" rows="3"></textarea></div>
+          <div class="form-grid">
+            <div class="field"><label>Alamat Roastery</label><input type="text" id="cmsAddr"></div>
+            <div class="field"><label>Kontak WhatsApp</label><input type="text" id="cmsWa"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn--primary">Simpan Perubahan Konten</button>
+            <button type="button" class="btn btn--outline" id="resetCmsBtn">Reset Default</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-products">
+      <div class="card">
+        <h2>Tambah Produk Kopi / Alat</h2>
+        <form id="addProdForm">
+          <div class="form-grid">
+            <div class="field"><label>Nama Produk</label><input type="text" id="npName" required placeholder="Contoh: Kintamani Natural"></div>
+            <div class="field"><label>Kategori</label><select id="npCat"><option>Single Origin</option><option>House Blend</option><option>Alat & Paket</option></select></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Harga (Rp)</label><input type="number" id="npPrice" required placeholder="125000"></div>
+            <div class="field"><label>Deskripsi Singkat</label><input type="text" id="npDesc" required placeholder="Catatan rasa & proses..."></div>
+          </div>
+          <button type="submit" class="btn btn--primary">+ Tambah ke Katalog</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Daftar Produk Aktif</h2>
+        <table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead><tbody id="admProdBody"></tbody></table>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-orders">
+      <div class="card">
+        <h2>Daftar Pesanan Pelanggan</h2>
+        <table><thead><tr><th>ID</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th></tr></thead><tbody id="admOrdBody"></tbody></table>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-leads">
+      <div class="card">
+        <h2>Permintaan Suplai & Sampel B2B</h2>
+        <table><thead><tr><th>Tanggal</th><th>Nama & WA</th><th>Kebutuhan</th><th>Estimasi</th><th>Catatan</th></tr></thead><tbody id="admLeadBody"></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_CONTENT = {
+      brandName: 'Bumi Kopi',
+      promoText: 'Gratis Ongkir Jabodetabek & Jawa untuk pemesanan biji kopi minimal 2 kg atau paket langganan kafe.',
+      heroTag: 'Micro-Roastery & B2B Coffee Supply',
+      heroTitle: 'Biji Kopi Spesialti Nusantara, Disangrai Segar Sesuai Profil Seduh Anda.',
+      heroSubtitle: 'Dari petani Gayo, Flores, hingga Toraja langsung ke mesin espresso atau V60 Anda. Tersedia kemasan ritel, paket langganan kantor, dan kontrak suplai kafe.',
+      footAddr: 'Jl. Cihampelas No. 112, Bandung',
+      footWa: 'WhatsApp: +62 811-2233-4455'
+    };
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'Aceh Gayo Pantan Musara', cat: 'Single Origin', price: 115000, desc: 'Proses semi-washed dengan catatan rasa dark chocolate, rempah hangat, dan aftertaste bersih.', variants: ['250g Whole Bean', '250g Giling V60', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80' },
+      { id: 2, name: 'Flores Bajawa Honey', cat: 'Single Origin', price: 125000, desc: 'Manis karamel alami, kacang panggang, dan keasaman jeruk lembut khas dataran tinggi Flores.', variants: ['250g Whole Bean', '250g Giling Tubruk', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80' },
+      { id: 3, name: 'Bumi Espresso Blend 70/30', cat: 'House Blend', price: 195000, desc: 'Campuran 70% Arabika Jawa & 30% Robusta Temanggung, crema tebal untuk es kopi susu.', variants: ['1 kg Whole Bean', '1 kg Giling Espresso', '5 kg Paket Kafe'], img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80' },
+      { id: 4, name: 'Toraja Sapan Washed', cat: 'Single Origin', price: 120000, desc: 'Body tebal dengan sentuhan herbal, cokelat hitam, dan aroma bunga halus.', variants: ['250g Whole Bean', '250g Giling French Press', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80' },
+      { id: 5, name: 'Nusantara Milk Blend 100% Arabika', cat: 'House Blend', price: 235000, desc: 'Profil medium-dark dengan karakter nutty dan cokelat susu, ideal untuk cappuccino & latte.', variants: ['1 kg Whole Bean', '1 kg Giling Espresso'], img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80' },
+      { id: 6, name: 'Starter Kit V60 & 2 Origin', cat: 'Alat & Paket', price: 340000, desc: 'Dripper V60 keramik, 40 lembar kertas filter, plus 2×200g kopi single origin pilihan.', variants: ['Set V60 Hitam', 'Set V60 Putih'], img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('is-show'); setTimeout(() => t.classList.remove('is-show'), 2600); };
+
+    let content = loadJSON('bk_content', DEFAULT_CONTENT);
+    let products = loadJSON('bk_products', DEFAULT_PRODUCTS);
+    let orders = loadJSON('bk_orders', []);
+    let leads = loadJSON('bk_leads', []);
+
+    const titles = { overview: 'Overview Dashboard', cms: 'Pengaturan Konten Web', products: 'Kelola Biji & Produk', orders: 'Pesanan Masuk', leads: 'Prospek Suplai B2B' };
+    document.getElementById('sideNav').onclick = e => {
+      const btn = e.target.closest('.side-btn');
+      if (!btn) return;
+      document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('is-active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('is-active');
+      document.getElementById('pageTitle').textContent = titles[btn.dataset.tab];
+    };
+
+    function renderAll() {
+      const rev = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById('kpiProducts').textContent = products.length;
+      document.getElementById('kpiOrders').textContent = orders.length;
+      document.getElementById('kpiLeads').textContent = leads.length;
+      document.getElementById('kpiRevenue').textContent = rp(rev);
+      document.getElementById('overviewRecent').innerHTML = orders.length || leads.length
+        ? `<p style="font-size:14px;">Terdapat <strong>${orders.length} pesanan</strong> dan <strong>${leads.length} permintaan suplai B2B</strong> tersimpan.</p>`
+        : '<p style="font-size:14px;color:var(--muted);">Belum ada pesanan atau prospek masuk.</p>';
+
+      document.getElementById('cmsBrand').value = content.brandName;
+      document.getElementById('cmsTag').value = content.heroTag;
+      document.getElementById('cmsPromo').value = content.promoText;
+      document.getElementById('cmsTitle').value = content.heroTitle;
+      document.getElementById('cmsSubtitle').value = content.heroSubtitle;
+      document.getElementById('cmsAddr').value = content.footAddr;
+      document.getElementById('cmsWa').value = content.footWa;
+
+      document.getElementById('admProdBody').innerHTML = products.map((p, idx) => `
+        <tr><td><strong>${p.name}</strong></td><td>${p.cat}</td><td>${rp(p.price)}</td><td><button class="btn--danger" onclick="delProd(${idx})">Hapus</button></td></tr>
+      `).join('');
+
+      document.getElementById('admOrdBody').innerHTML = orders.map(o => `
+        <tr><td>${o.id}</td><td><strong>${o.customer}</strong><br><span style="color:var(--muted)">${o.wa}</span></td><td>${o.items}</td><td>${rp(o.total)}</td><td><span class="pill">${o.status}</span></td></tr>
+      `).join('') || '<tr><td colspan="5" style="color:var(--muted)">Belum ada pesanan masuk.</td></tr>';
+
+      document.getElementById('admLeadBody').innerHTML = leads.map(l => `
+        <tr><td>${l.date}</td><td><strong>${l.name}</strong><br><span style="color:var(--muted)">${l.wa}</span></td><td>${l.type}</td><td>${l.budget}</td><td>${l.note}</td></tr>
+      `).join('') || '<tr><td colspan="5" style="color:var(--muted)">Belum ada prospek B2B masuk.</td></tr>';
+    }
+
+    window.delProd = idx => { products.splice(idx, 1); saveJSON('bk_products', products); renderAll(); toast('Produk dihapus dari katalog.'); };
+
+    document.getElementById('cmsForm').onsubmit = e => {
+      e.preventDefault();
+      content = {
+        brandName: document.getElementById('cmsBrand').value,
+        heroTag: document.getElementById('cmsTag').value,
+        promoText: document.getElementById('cmsPromo').value,
+        heroTitle: document.getElementById('cmsTitle').value,
+        heroSubtitle: document.getElementById('cmsSubtitle').value,
+        footAddr: document.getElementById('cmsAddr').value,
+        footWa: document.getElementById('cmsWa').value
+      };
+      saveJSON('bk_content', content);
+      toast('Konten website berhasil disimpan.');
+    };
+    document.getElementById('resetCmsBtn').onclick = () => {
+      content = { ...DEFAULT_CONTENT };
+      saveJSON('bk_content', content);
+      renderAll();
+      toast('Konten dikembalikan ke default.');
+    };
+    document.getElementById('addProdForm').onsubmit = e => {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById('npName').value,
+        cat: document.getElementById('npCat').value,
+        price: Number(document.getElementById('npPrice').value || 0),
+        desc: document.getElementById('npDesc').value,
+        variants: ['250g Whole Bean', '1 kg Whole Bean'],
+        img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80'
+      });
+      saveJSON('bk_products', products);
+      e.target.reset();
+      renderAll();
+      toast('Produk kopi baru ditambahkan.');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
