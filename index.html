@@ -4,148 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bumi Kopi — Roastery Kopi Spesialti & Suplai B2B Nusantara</title>
-  <meta name="description" content="Biji kopi single origin Nusantara, paket langganan kafe & kantor, serta perlengkapan seduh manual. Kelola katalog lewat Panel Admin CMS.">
+  <meta name="description" content="Biji kopi single origin Nusantara, paket langganan kafe & kantor, serta perlengkapan seduh manual.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg-dark: #120D0A;
+      --bg-paper: #F6F1EA;
       --surface: #FFFFFF;
-      --surface-alt: #F2ECE4;
-      --ink: #1E1612;
-      --muted: #66584E;
-      --accent: #3D2314;
-      --accent-soft: #EFE6DD;
-      --gold: #B45309;
-      --border: #E4D9CE;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(30, 22, 18, 0.08);
+      --ink-dark: #1A130F;
+      --ink-light: #F7F3ED;
+      --muted-light: #B9ADA3;
+      --muted-dark: #6A5B51;
+      --accent: #C26D27;
+      --accent-hover: #A5581A;
+      --border-dark: #2B211B;
+      --border-light: #E2D6C8;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+    html, body { overflow-x: clip; scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--bg-paper); color: var(--ink-dark); line-height: 1.6; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; }
     img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-
-    .promo-notif { position: fixed; left: 20px; bottom: 20px; z-index: 80; max-width: 390px; background: var(--accent); color: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(30,22,18,0.28); display: flex; align-items: flex-start; gap: 12px; border: 1px solid rgba(255,255,255,0.12); animation: slideUp .35s ease; }
+    .promo-notif { position: fixed; left: 20px; bottom: 20px; z-index: 80; max-width: 380px; background: #1D1510; color: var(--ink-light); border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.35); display: flex; align-items: flex-start; gap: 12px; }
     .promo-notif.is-hidden { display: none; }
-    .promo-notif__badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #FCD34D; margin-bottom: 2px; }
-    .promo-notif__text { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.94); }
-    .promo-notif__close { width: 26px; height: 26px; border-radius: 99px; background: rgba(255,255,255,0.14); color: #fff; font-size: 14px; flex-shrink: 0; display: grid; place-items: center; }
-    .promo-notif__close:hover { background: rgba(255,255,255,0.26); }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .promo-notif__badge { font-family: var(--font-mono); font-size: 10.5px; color: #F59E0B; margin-bottom: 3px; }
+    .promo-notif__text { font-size: 13px; line-height: 1.45; }
+    .promo-notif__close { width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.1); color: #fff; flex-shrink: 0; display: grid; place-items: center; }
 
-    .nav { position: sticky; top: 0; z-index: 50; background: rgba(250, 247, 242, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; color: var(--accent); }
-    .brand__mark { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 19px; }
-    .nav__links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
-    .nav__links a:hover { color: var(--accent); }
-    .nav__actions { display: flex; align-items: center; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .2s; }
-    .btn--primary { background: var(--accent); color: #fff; }
-    .btn--primary:hover { background: #29160B; transform: translateY(-1px); }
-    .btn--gold { background: var(--gold); color: #fff; }
-    .btn--gold:hover { background: #92400E; }
-    .btn--outline { border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
-    .btn--outline:hover { border-color: var(--accent); color: var(--accent); }
-    .cart-badge { background: #F59E0B; color: #1E1612; border-radius: 99px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(18, 13, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-dark); color: var(--ink-light); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+    .brand__mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 20px; }
+    .nav__links { display: flex; gap: 28px; font-size: 14px; color: var(--muted-light); }
+    .nav__links a:hover { color: #fff; }
+    .nav__actions { display: flex; gap: 10px; align-items: center; }
 
-    .hero { padding: 64px 0 56px; }
-    .hero__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    .hero__tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(36px, 4.6vw, 54px); line-height: 1.12; color: var(--ink); margin-bottom: 18px; font-weight: 600; }
-    .hero p { font-size: 17px; color: var(--muted); max-width: 540px; margin-bottom: 28px; }
-    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
-    .hero__stats { display: flex; gap: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
-    .stat__val { font-size: 24px; font-weight: 700; color: var(--accent); }
-    .stat__lbl { font-size: 13px; color: var(--muted); }
-    .hero__media { position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; background: var(--surface-alt); }
-    .hero__media img { width: 100%; height: 100%; object-fit: cover; }
-    .hero__card { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 16px 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background-color .18s, border-color .18s; }
+    .btn--copper { background: var(--accent); color: #fff; }
+    .btn--copper:hover { background: var(--accent-hover); }
+    .btn--ghost-light { border: 1px solid var(--border-dark); color: var(--ink-light); }
+    .btn--ghost-light:hover { border-color: var(--accent); }
+    .btn--dark { background: var(--bg-dark); color: #fff; }
+    .cart-badge { font-family: var(--font-mono); background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 4px; font-size: 12px; }
 
-    .section { padding: 72px 0; }
-    .section--white { background: var(--surface); }
-    .section__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
-    .section__eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 6px; }
-    .section__title { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; font-weight: 600; }
-    .section__desc { color: var(--muted); max-width: 520px; font-size: 15px; }
+    /* 50/50 Dark Split-Viewport Hero */
+    .hero-split { background: var(--bg-dark); color: var(--ink-light); display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 580px; border-bottom: 1px solid var(--border-dark); }
+    .hero-split__left { padding: 56px 48px 56px max(24px, calc((100vw - 1200px)/2 + 24px)); display: flex; flex-direction: column; justify-content: center; }
+    .hero-split__meta { font-family: var(--font-mono); font-size: 12px; color: #F59E0B; margin-bottom: 16px; }
+    .hero-split h1 { font-size: clamp(42px, 4.8vw, 64px); line-height: 1.02; margin-bottom: 18px; }
+    .hero-split p { color: var(--muted-light); font-size: 16px; max-width: 490px; margin-bottom: 28px; }
+    .hero-split__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hero-split__specs { display: flex; gap: 28px; padding-top: 20px; border-top: 1px solid var(--border-dark); font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-light); flex-wrap: wrap; }
+    .hero-split__specs strong { display: block; color: #fff; font-size: 18px; font-family: var(--font-body); margin-bottom: 2px; }
+    .hero-split__right { position: relative; min-height: 420px; overflow: hidden; }
+    .hero-split__right img { width: 100%; height: 100%; object-fit: cover; }
 
-    .flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .flow-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .flow-card__num { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
-    .flow-card h3 { font-size: 19px; margin-bottom: 8px; }
-    .flow-card p { font-size: 14px; color: var(--muted); }
+    /* Editorial Timeline Strip */
+    .timeline-sec { padding: 64px 0; background: var(--bg-dark); color: var(--ink-light); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.1; }
+    .timeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .timeline-item { border-top: 1px solid var(--border-dark); padding-top: 18px; }
+    .timeline-item span { font-family: var(--font-mono); font-size: 12px; color: var(--accent); display: block; margin-bottom: 8px; }
+    .timeline-item h3 { font-size: 24px; margin-bottom: 6px; }
+    .timeline-item p { font-size: 14px; color: var(--muted-light); }
 
-    .catalog-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    /* Horizontal 2-Column Product Rows */
+    .catalog-sec { padding: 72px 0; }
+    .catalog-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; border-bottom: 1px solid var(--border-light); padding-bottom: 18px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
-    .tab.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .search-box { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; min-width: 240px; font-family: inherit; }
+    .tab { padding: 8px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted-dark); border: 1px solid transparent; }
+    .tab.is-active { background: var(--bg-dark); color: #fff; }
+    .search-box { padding: 9px 14px; border: 1px solid var(--border-light); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 14px; min-width: 240px; }
 
-    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .prod-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: .2s; }
-    .prod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .prod-card__img { aspect-ratio: 16/10; background: var(--surface-alt); overflow: hidden; position: relative; }
-    .prod-card__img img { width: 100%; height: 100%; object-fit: cover; }
-    .prod-card__cat { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.94); color: var(--accent); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
-    .prod-card__body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-    .prod-card__title { font-size: 20px; margin-bottom: 6px; }
-    .prod-card__desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
-    .prod-card__var { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 13px; margin-bottom: 14px; background: var(--bg); }
-    .prod-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .prod-card__price { font-size: 17px; font-weight: 700; color: var(--accent); }
+    .prod-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .prod-row { background: var(--surface); border: 1px solid var(--border-light); border-radius: 12px; display: grid; grid-template-columns: 190px 1fr; overflow: hidden; }
+    .prod-row__img { position: relative; background: #EAE2D7; min-height: 210px; }
+    .prod-row__img img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-row__cat { position: absolute; top: 10px; left: 10px; background: rgba(18,13,10,.88); color: #fff; font-family: var(--font-mono); font-size: 10.5px; padding: 3px 8px; border-radius: 4px; }
+    .prod-row__body { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .prod-row__title { font-size: 24px; line-height: 1.15; margin-bottom: 4px; }
+    .prod-row__desc { font-size: 13.5px; color: var(--muted-dark); }
+    .prod-row__var { width: 100%; padding: 7px 10px; border: 1px solid var(--border-light); border-radius: 6px; background: var(--bg-paper); font-family: inherit; font-size: 13px; }
+    .prod-row__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-light); }
+    .prod-row__price { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--ink-dark); }
 
-    .lead-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
-    .lead-info { background: var(--accent); color: #fff; border-radius: 24px; padding: 36px; }
-    .lead-info h2 { font-size: 32px; margin-bottom: 12px; }
-    .lead-info p { color: rgba(255,255,255,.84); margin-bottom: 24px; font-size: 15px; }
-    .lead-list { list-style: none; display: grid; gap: 12px; font-size: 14px; }
-    .lead-list li { display: flex; gap: 10px; align-items: center; }
-    .lead-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: var(--shadow); }
+    /* B2B Lead Section */
+    .b2b-sec { padding: 72px 0; background: var(--surface); border-top: 1px solid var(--border-light); }
+    .b2b-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: start; }
+    .b2b-form { background: var(--bg-paper); border: 1px solid var(--border-light); border-radius: 14px; padding: 28px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .field input, .field select, .field textarea { padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 14px; background: var(--bg); }
-    .field textarea { resize: vertical; min-height: 92px; }
+    .field label { font-size: 13px; font-weight: 600; }
+    .field input, .field select, .field textarea { padding: 10px 12px; border: 1px solid var(--border-light); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 14px; }
+    .b2b-notes h2 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; margin-bottom: 14px; }
+    .b2b-notes p { color: var(--muted-dark); margin-bottom: 22px; }
+    .b2b-list { list-style: none; display: grid; gap: 12px; border-top: 1px solid var(--border-light); padding-top: 20px; font-size: 14.5px; }
 
-    .footer { background: var(--ink); color: #fff; padding: 48px 0 28px; }
-    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.12); }
-    .footer p, .footer li { font-size: 14px; color: rgba(255,255,255,.72); list-style: none; margin-bottom: 8px; }
-    .footer h4 { font-size: 15px; margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .footer__bot { padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.55); flex-wrap: wrap; gap: 10px; }
+    .footer { background: var(--bg-dark); color: var(--ink-light); padding: 48px 0 28px; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--border-dark); }
+    .footer p, .footer li { font-size: 14px; color: var(--muted-light); list-style: none; margin-bottom: 8px; }
+    .footer h4 { font-size: 14px; margin-bottom: 12px; font-family: var(--font-mono); color: #F59E0B; }
+    .footer__bot { padding-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-light); flex-wrap: wrap; gap: 10px; }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(30,22,18,.5); z-index: 90; display: none; justify-content: flex-end; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(18,13,10,.6); z-index: 90; display: none; justify-content: flex-end; }
     .drawer-backdrop.is-open { display: flex; }
-    .drawer { width: 100%; max-width: 440px; background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; overflow-y: auto; }
-    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .drawer { width: 100%; max-width: 430px; background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; overflow-y: auto; }
+    .drawer__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); margin-bottom: 16px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
     .qty-ctrl { display: flex; align-items: center; gap: 8px; }
-    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); font-weight: 700; }
-
-    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 500; z-index: 120; display: none; box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+    .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-light); font-weight: 700; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg-dark); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; z-index: 120; display: none; border: 1px solid var(--accent); }
     .toast.is-show { display: block; }
 
     @media (max-width: 960px) {
-      .hero__grid, .lead-grid, .footer__grid { grid-template-columns: 1fr; }
-      .flow-grid, .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-split { grid-template-columns: 1fr; }
+      .hero-split__left { padding: 48px 24px; }
+      .timeline-grid, .prod-rows, .b2b-grid, .footer__grid { grid-template-columns: 1fr; }
       .nav__links { display: none; }
     }
-    @media (max-width: 620px) {
-      .flow-grid, .prod-grid, .form-grid { grid-template-columns: 1fr; }
-      .promo-notif { left: 12px; right: 12px; bottom: 12px; max-width: none; }
-    }
+    @media (max-width: 560px) { .prod-row { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } .promo-notif { left: 12px; right: 12px; max-width: none; } }
   </style>
 </head>
 <body>
   <aside class="promo-notif" id="promoNotif" role="status" aria-live="polite">
     <div>
-      <div class="promo-notif__badge">Info Roastery</div>
+      <div class="promo-notif__badge">ROASTERY NOTICE</div>
       <div class="promo-notif__text" id="promoText">Gratis Ongkir Jabodetabek & Jawa untuk pemesanan biji kopi minimal 2 kg atau paket langganan kafe.</div>
     </div>
     <button type="button" class="promo-notif__close" id="closePromoBtn" aria-label="Tutup notifikasi promo">×</button>
@@ -153,10 +146,7 @@
 
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#beranda" class="brand">
-        <span class="brand__mark">BK</span>
-        <span id="brandName">Bumi Kopi</span>
-      </a>
+      <a href="#beranda" class="brand"><span class="brand__mark">B</span><span id="brandName">Bumi Kopi</span></a>
       <nav class="nav__links">
         <a href="#beranda">Beranda</a>
         <a href="#alur">Alur Supply</a>
@@ -164,349 +154,155 @@
         <a href="#penawaran">Suplai Kafe</a>
       </nav>
       <div class="nav__actions">
-        <a href="admin.html" class="btn btn--outline">Panel Admin (CMS)</a>
-        <button class="btn btn--primary" id="openCartBtn">Keranjang <span class="cart-badge" id="cartCount">0</span></button>
+        <a href="admin.html" class="btn btn--ghost-light">Panel Admin (CMS)</a>
+        <button class="btn btn--copper" id="openCartBtn">Keranjang <span class="cart-badge" id="cartCount">0</span></button>
       </div>
     </div>
   </header>
 
-  <section class="hero" id="beranda">
-    <div class="container hero__grid">
-      <div>
-        <div class="hero__tag" id="heroTag">Micro-Roastery & B2B Coffee Supply</div>
-        <h1 id="heroTitle">Biji Kopi Spesialti Nusantara, Disangrai Segar Sesuai Profil Seduh Anda.</h1>
-        <p id="heroSubtitle">Dari petani Gayo, Flores, hingga Toraja langsung ke mesin espresso atau V60 Anda. Tersedia kemasan ritel, paket langganan kantor, dan kontrak suplai kafe.</p>
-        <div class="hero__cta">
-          <a href="#katalog" class="btn btn--primary">Pilih Biji Kopi</a>
-          <a href="#penawaran" class="btn btn--gold">Minta Sampel & Harga B2B</a>
-        </div>
-        <div class="hero__stats">
-          <div><div class="stat__val">18+</div><div class="stat__lbl">Origin Petani Mitra</div></div>
-          <div><div class="stat__val">48 Jam</div><div class="stat__lbl">Maksimal Post-Roast</div></div>
-          <div><div class="stat__val">90+ Kafe</div><div class="stat__lbl">Mitra Suplai Aktif</div></div>
-        </div>
+  <section class="hero-split" id="beranda">
+    <div class="hero-split__left">
+      <div class="hero-split__meta" id="heroTag">SMALL-BATCH ROASTERY // B2B & RITEL</div>
+      <h1 id="heroTitle">Biji Kopi Spesialti Nusantara, Disangrai Segar Sesuai Profil Seduh.</h1>
+      <p id="heroSubtitle">Dari petani Gayo, Flores, hingga Toraja langsung ke mesin espresso atau V60 Anda. Tersedia kemasan ritel, paket langganan kantor, dan kontrak suplai kafe.</p>
+      <div class="hero-split__cta">
+        <a href="#katalog" class="btn btn--copper">Jelajahi Lot Kopi</a>
+        <a href="#penawaran" class="btn btn--ghost-light">Ajukan Sampel B2B</a>
       </div>
-      <div class="hero__media">
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Penyeduhan kopi spesialti Bumi Kopi">
-        <div class="hero__card">
-          <div>
-            <strong style="display:block;font-size:15px;">Fresh Roast Setiap Selasa & Jumat</strong>
-            <span style="font-size:13px;color:var(--muted);">Pilih tingkat gilingan & kelola stok via Panel Admin CMS</span>
-          </div>
-          <a href="#katalog" class="btn btn--primary" style="padding:8px 16px;font-size:13px;">Pesan</a>
-        </div>
+      <div class="hero-split__specs">
+        <div><strong>18+ Origin</strong>Petani Mitra Nusantara</div>
+        <div><strong>48 Jam</strong>Maksimal Post-Roast</div>
+        <div><strong>90+ Kafe</strong>Mitra Suplai Aktif</div>
+      </div>
+    </div>
+    <div class="hero-split__right">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=80" alt="Penyeduhan kopi spesialti Bumi Kopi">
+    </div>
+  </section>
+
+  <section class="timeline-sec" id="alur">
+    <div class="container">
+      <div class="sec-head">
+        <div><h2>Alur Supply Roastery</h2></div>
+        <p style="color:var(--muted-light);max-width:460px;font-size:14.5px;">Proses terstruktur dari pemilihan green bean hingga kalibrasi resep di bar kafe Anda.</p>
+      </div>
+      <div class="timeline-grid">
+        <div class="timeline-item"><span>01 / KURASI</span><h3>Pilih Origin & Profil</h3><p>Tentukan single origin atau house blend beserta profil light, medium, atau dark.</p></div>
+        <div class="timeline-item"><span>02 / GILINGAN</span><h3>Whole Bean / Grind</h3><p>Pilih biji utuh atau giling presisi untuk espresso, pour-over V60, maupun tubruk.</p></div>
+        <div class="timeline-item"><span>03 / ORDER</span><h3>Ritel & Kontrak B2B</h3><p>Order eceran masuk keranjang; pengajuan sampel kedai diproses lewat form B2B.</p></div>
+        <div class="timeline-item"><span>04 / KONTROL</span><h3>Kelola di Panel CMS</h3><p>Admin memperbarui harga, lot panen baru, dan prospek kafe di admin.html.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--white" id="alur">
+  <section class="catalog-sec" id="katalog">
     <div class="container">
-      <div class="section__head">
-        <div>
-          <div class="section__eyebrow">Alur Bisnis Terorganisir</div>
-          <h2 class="section__title">Dari Kebun ke Cangkir & Bisnis Anda</h2>
-        </div>
-        <p class="section__desc">Alur pemesanan ritel maupun kontrak suplai kedai kopi dirancang jelas mulai dari pemilihan profil sangrai hingga pengiriman terjadwal.</p>
+      <div class="sec-head">
+        <div><h2>Katalog Biji Kopi & Alat Seduh</h2></div>
+        <p style="color:var(--muted-dark);font-size:14.5px;">Terhubung langsung dengan Panel Admin CMS.</p>
       </div>
-      <div class="flow-grid">
-        <div class="flow-card"><div class="flow-card__num">01</div><h3>Pilih Origin & Profil</h3><p>Tentukan single origin atau house blend beserta level sangrai light, medium, atau dark.</p></div>
-        <div class="flow-card"><div class="flow-card__num">02</div><h3>Tentukan Gilingan</h3><p>Pesan dalam bentuk biji utuh (whole bean) atau giling halus untuk espresso hingga V60.</p></div>
-        <div class="flow-card"><div class="flow-card__num">03</div><h3>Checkout atau B2B</h3><p>Pemesanan ritel langsung masuk keranjang, sedangkan kebutuhan kafe diproses via formulir suplai.</p></div>
-        <div class="flow-card"><div class="flow-card__num">04</div><h3>Pantau di Panel CMS</h3><p>Admin memperbarui harga, menambah lot panen baru, dan menindaklanjuti permintaan sampel di admin.html.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="katalog">
-    <div class="container">
-      <div class="section__head">
-        <div>
-          <div class="section__eyebrow">Katalog Roastery</div>
-          <h2 class="section__title">Pilih Biji Kopi, Blend & Alat Seduh</h2>
-        </div>
-        <p class="section__desc">Seluruh daftar produk di bawah ini terhubung langsung dengan Panel Admin CMS.</p>
-      </div>
-      <div class="catalog-controls">
+      <div class="catalog-bar">
         <div class="tabs" id="catTabs">
           <button class="tab is-active" data-cat="all">Semua</button>
           <button class="tab" data-cat="Single Origin">Single Origin</button>
           <button class="tab" data-cat="House Blend">House Blend</button>
           <button class="tab" data-cat="Alat & Paket">Alat & Paket</button>
         </div>
-        <input type="search" class="search-box" id="searchProd" placeholder="Cari kopi atau alat seduh...">
+        <input type="search" class="search-box" id="searchProd" placeholder="Cari Gayo, Espresso, V60...">
       </div>
-      <div class="prod-grid" id="prodGrid"></div>
+      <div class="prod-rows" id="prodGrid"></div>
     </div>
   </section>
 
-  <section class="section section--white" id="penawaran">
-    <div class="container lead-grid">
-      <div class="lead-info">
-        <div class="section__eyebrow" style="color:#FCD34D;">Formulir Prospek & Suplai Kafe</div>
-        <h2>Butuh Sampel Biji Kopi atau Kontrak Suplai Kedai?</h2>
-        <p>Ajukan permintaan sampel gratis untuk kedai kopi, hotel, atau pantry kantor Anda. Setiap pengajuan langsung masuk ke tab Prospek di Panel Admin.</p>
-        <ul class="lead-list">
-          <li>✓ Free sample 3×100g untuk pemilik kafe & barista</li>
-          <li>✓ Custom roast profile sesuai karakter susu & espresso</li>
-          <li>✓ Harga grosir khusus mulai dari 10 kg per bulan</li>
-          <li>✓ Dukungan kalibrasi resep dan pelatihan seduh dasar</li>
-        </ul>
-      </div>
-      <form class="lead-form" id="leadForm">
-        <h3 style="font-size:24px;margin-bottom:18px;">Minta Penawaran & Sampel B2B</h3>
+  <section class="b2b-sec" id="penawaran">
+    <div class="container b2b-grid">
+      <form class="b2b-form" id="leadForm">
+        <h3 style="font-size:28px;margin-bottom:16px;">Formulir Sampel & Kontrak Suplai</h3>
         <div class="form-grid">
           <div class="field"><label>Nama Lengkap</label><input type="text" id="leadName" required placeholder="Contoh: Bagas Pratama"></div>
           <div class="field"><label>No. WhatsApp</label><input type="tel" id="leadWa" required placeholder="0812-xxxx-xxxx"></div>
         </div>
         <div class="form-grid">
-          <div class="field">
-            <label>Kebutuhan</label>
-            <select id="leadType">
-              <option>Suplai Kafe / Kedai Kopi</option>
-              <option>Langganan Pantry Kantor</option>
-              <option>Permintaan Sampel Biji Kopi</option>
-              <option>Private Label / Custom Roast</option>
-            </select>
-          </div>
-          <div class="field"><label>Estimasi Kebutuhan / Bulan</label><input type="text" id="leadBudget" placeholder="Contoh: 15 kg / bulan"></div>
+          <div class="field"><label>Kebutuhan</label><select id="leadType"><option>Suplai Kafe / Kedai Kopi</option><option>Langganan Pantry Kantor</option><option>Permintaan Sampel Biji Kopi</option><option>Private Label / Custom Roast</option></select></div>
+          <div class="field"><label>Estimasi / Bulan</label><input type="text" id="leadBudget" placeholder="Contoh: 15 kg / bulan"></div>
         </div>
-        <div class="field"><label>Catatan Profil Rasa / Mesin</label><textarea id="leadNote" placeholder="Contoh: Butuh house blend 70/30 untuk es kopi susu gula aren, mesin 2 group..."></textarea></div>
-        <button type="submit" class="btn btn--primary" style="width:100%;">Kirim Permintaan Penawaran</button>
+        <div class="field"><label>Catatan Profil Rasa / Mesin</label><textarea id="leadNote" rows="3" placeholder="Contoh: Butuh house blend 70/30 untuk es kopi susu gula aren..."></textarea></div>
+        <button type="submit" class="btn btn--dark" style="width:100%;">Kirim Permintaan Penawaran</button>
       </form>
+      <div class="b2b-notes">
+        <h2>Butuh Sampel atau Suplai Rutin Kedai Kopi?</h2>
+        <p>Setiap pengajuan langsung masuk ke tab Prospek Suplai B2B di Panel Admin agar tim roaster kami segera menyiapkan sampel sangrai.</p>
+        <ul class="b2b-list">
+          <li>✓ Free sample 3×100g untuk pemilik kafe & head barista</li>
+          <li>✓ Custom roast profile sesuai karakter susu & espresso</li>
+          <li>✓ Harga grosir khusus mulai dari 10 kg per bulan</li>
+          <li>✓ Dukungan kalibrasi resep dan pelatihan seduh dasar</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
-        <div>
-          <h4 id="footBrand">Bumi Kopi Roastery</h4>
-          <p>Micro-roastery spesialti Nusantara di Bandung. Menyediakan biji kopi segar untuk penikmat rumahan, kantor, dan mitra kedai kopi.</p>
-        </div>
-        <div>
-          <h4>Navigasi Cepat</h4>
-          <ul>
-            <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#alur">Alur Supply</a></li>
-            <li><a href="#katalog">Katalog Biji</a></li>
-            <li><a href="admin.html">Panel Admin (CMS)</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Roastery & Kontak</h4>
-          <p id="footAddr">Jl. Cihampelas No. 112, Bandung</p>
-          <p id="footWa">WhatsApp: +62 811-2233-4455</p>
-          <p>Buka Setiap Hari: 08.00 – 20.00 WIB</p>
-        </div>
+        <div><h4 id="footBrand">BUMI KOPI ROASTERY</h4><p>Micro-roastery spesialti Nusantara di Bandung. Menyediakan biji kopi segar untuk penikmat rumahan, kantor, dan mitra kedai kopi.</p></div>
+        <div><h4>NAVIGASI</h4><ul><li><a href="#beranda">Beranda</a></li><li><a href="#alur">Alur Supply</a></li><li><a href="#katalog">Katalog Biji</a></li><li><a href="admin.html">Panel Admin (CMS)</a></li></ul></div>
+        <div><h4>ROASTERY & KONTAK</h4><p id="footAddr">Jl. Cihampelas No. 112, Bandung</p><p id="footWa">WhatsApp: +62 811-2233-4455</p><p>Buka Setiap Hari: 08.00 – 20.00 WIB</p></div>
       </div>
-      <div class="footer__bot">
-        <span>© 2026 Bumi Kopi. All rights reserved.</span>
-        <span>Website Paket Premium • Storefront + Panel Admin CMS</span>
-      </div>
+      <div class="footer__bot"><span>© 2026 Bumi Kopi.</span><span>Paket Premium • Storefront + Panel Admin CMS</span></div>
     </div>
   </footer>
 
   <div class="drawer-backdrop" id="cartBackdrop">
     <div class="drawer">
-      <div class="drawer__head">
-        <h3 style="font-size:22px;">Keranjang Belanja</h3>
-        <button id="closeCartBtn" style="font-size:22px;">✕</button>
-      </div>
+      <div class="drawer__head"><h3 style="font-size:26px;">Keranjang Belanja</h3><button id="closeCartBtn" style="font-size:20px;">✕</button></div>
       <div id="cartItems" style="flex:1;"></div>
-      <div style="padding-top:16px;border-top:1px solid var(--border);margin-top:16px;">
-        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px;">
-          <span>Total</span><span id="cartTotal">Rp 0</span>
-        </div>
+      <div style="padding-top:16px;border-top:1px solid var(--border-light);margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px;"><span>Total</span><span id="cartTotal">Rp 0</span></div>
         <form id="checkoutForm">
           <div class="field"><label>Nama Penerima</label><input type="text" id="ordName" required placeholder="Nama Anda"></div>
           <div class="field"><label>No. WhatsApp</label><input type="tel" id="ordWa" required placeholder="0812-xxxx-xxxx"></div>
           <div class="field"><label>Alamat Pengiriman</label><input type="text" id="ordAddr" required placeholder="Alamat lengkap"></div>
-          <button type="submit" class="btn btn--primary" style="width:100%;">Konfirmasi Pesanan</button>
+          <button type="submit" class="btn btn--copper" style="width:100%;">Konfirmasi Pesanan</button>
         </form>
       </div>
     </div>
   </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_CONTENT = {
-      brandName: 'Bumi Kopi',
-      promoText: 'Gratis Ongkir Jabodetabek & Jawa untuk pemesanan biji kopi minimal 2 kg atau paket langganan kafe.',
-      heroTag: 'Micro-Roastery & B2B Coffee Supply',
-      heroTitle: 'Biji Kopi Spesialti Nusantara, Disangrai Segar Sesuai Profil Seduh Anda.',
-      heroSubtitle: 'Dari petani Gayo, Flores, hingga Toraja langsung ke mesin espresso atau V60 Anda. Tersedia kemasan ritel, paket langganan kantor, dan kontrak suplai kafe.',
-      footAddr: 'Jl. Cihampelas No. 112, Bandung',
-      footWa: 'WhatsApp: +62 811-2233-4455'
-    };
-
+    const DEFAULT_CONTENT = { brandName:'Bumi Kopi', promoText:'Gratis Ongkir Jabodetabek & Jawa untuk pemesanan biji kopi minimal 2 kg atau paket langganan kafe.', heroTag:'SMALL-BATCH ROASTERY // B2B & RITEL', heroTitle:'Biji Kopi Spesialti Nusantara, Disangrai Segar Sesuai Profil Seduh.', heroSubtitle:'Dari petani Gayo, Flores, hingga Toraja langsung ke mesin espresso atau V60 Anda. Tersedia kemasan ritel, paket langganan kantor, dan kontrak suplai kafe.', footAddr:'Jl. Cihampelas No. 112, Bandung', footWa:'WhatsApp: +62 811-2233-4455' };
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: 'Aceh Gayo Pantan Musara', cat: 'Single Origin', price: 115000, desc: 'Proses semi-washed dengan catatan rasa dark chocolate, rempah hangat, dan aftertaste bersih.', variants: ['250g Whole Bean', '250g Giling V60', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80' },
-      { id: 2, name: 'Flores Bajawa Honey', cat: 'Single Origin', price: 125000, desc: 'Manis karamel alami, kacang panggang, dan keasaman jeruk lembut khas dataran tinggi Flores.', variants: ['250g Whole Bean', '250g Giling Tubruk', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80' },
-      { id: 3, name: 'Bumi Espresso Blend 70/30', cat: 'House Blend', price: 195000, desc: 'Campuran 70% Arabika Jawa & 30% Robusta Temanggung, crema tebal untuk es kopi susu.', variants: ['1 kg Whole Bean', '1 kg Giling Espresso', '5 kg Paket Kafe'], img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80' },
-      { id: 4, name: 'Toraja Sapan Washed', cat: 'Single Origin', price: 120000, desc: 'Body tebal dengan sentuhan herbal, cokelat hitam, dan aroma bunga halus.', variants: ['250g Whole Bean', '250g Giling French Press', '1 kg Whole Bean'], img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80' },
-      { id: 5, name: 'Nusantara Milk Blend 100% Arabika', cat: 'House Blend', price: 235000, desc: 'Profil medium-dark dengan karakter nutty dan cokelat susu, ideal untuk cappuccino & latte.', variants: ['1 kg Whole Bean', '1 kg Giling Espresso'], img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80' },
-      { id: 6, name: 'Starter Kit V60 & 2 Origin', cat: 'Alat & Paket', price: 340000, desc: 'Dripper V60 keramik, 40 lembar kertas filter, plus 2×200g kopi single origin pilihan.', variants: ['Set V60 Hitam', 'Set V60 Putih'], img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80' }
+      { id:1, name:'Aceh Gayo Pantan Musara', cat:'Single Origin', price:115000, desc:'Semi-washed • Dark chocolate, rempah hangat, aftertaste bersih.', variants:['250g Whole Bean','250g Giling V60','1 kg Whole Bean'], img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80' },
+      { id:2, name:'Flores Bajawa Honey', cat:'Single Origin', price:125000, desc:'Honey process • Karamel alami, kacang panggang, jeruk lembut.', variants:['250g Whole Bean','250g Giling Tubruk','1 kg Whole Bean'], img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80' },
+      { id:3, name:'Bumi Espresso Blend 70/30', cat:'House Blend', price:195000, desc:'70% Arabika Jawa & 30% Robusta • Crema tebal untuk es kopi susu.', variants:['1 kg Whole Bean','1 kg Giling Espresso','5 kg Paket Kafe'], img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80' },
+      { id:4, name:'Toraja Sapan Washed', cat:'Single Origin', price:120000, desc:'Full washed • Body tebal, herbal, cokelat hitam, floral halus.', variants:['250g Whole Bean','250g Giling French Press','1 kg Whole Bean'], img:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80' },
+      { id:5, name:'Nusantara Milk Blend', cat:'House Blend', price:235000, desc:'100% Arabika medium-dark • Nutty & cokelat susu untuk latte.', variants:['1 kg Whole Bean','1 kg Giling Espresso'], img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80' },
+      { id:6, name:'Starter Kit V60 & 2 Origin', cat:'Alat & Paket', price:340000, desc:'Dripper V60 keramik, 40 kertas filter, + 2×200g kopi pilihan.', variants:['Set V60 Hitam','Set V60 Putih'], img:'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80' }
     ];
-
-    function loadJSON(key, fallback) {
-      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
-      catch (e) { return fallback; }
+    const loadJSON=(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb;}catch{return fb;}};
+    const saveJSON=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    let content=loadJSON('bk_content',DEFAULT_CONTENT), products=loadJSON('bk_products',DEFAULT_PRODUCTS), orders=loadJSON('bk_orders',[]), leads=loadJSON('bk_leads',[]), cart=[], activeCat='all';
+    const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+    const toast=m=>{const el=document.getElementById('toast');el.textContent=m;el.classList.add('is-show');setTimeout(()=>el.classList.remove('is-show'),2800);};
+    if(sessionStorage.getItem('bk_promo_closed')==='1')promoNotif.classList.add('is-hidden');
+    closePromoBtn.onclick=()=>{promoNotif.classList.add('is-hidden');sessionStorage.setItem('bk_promo_closed','1');};
+    function applyContent(){brandName.textContent=content.brandName;footBrand.textContent=content.brandName.toUpperCase()+' ROASTERY';promoText.textContent=content.promoText;heroTag.textContent=content.heroTag;heroTitle.textContent=content.heroTitle;heroSubtitle.textContent=content.heroSubtitle;footAddr.textContent=content.footAddr;footWa.textContent=content.footWa;}
+    function renderProducts(){
+      const q=searchProd.value.toLowerCase();
+      const f=products.filter(p=>(activeCat==='all'||p.cat===activeCat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+      prodGrid.innerHTML=f.map(p=>`<article class="prod-row"><div class="prod-row__img"><span class="prod-row__cat">${p.cat}</span><img src="${p.img}" alt="${p.name}"></div><div class="prod-row__body"><div><h3 class="prod-row__title">${p.name}</h3><p class="prod-row__desc">${p.desc}</p></div><div><select class="prod-row__var" id="var-${p.id}">${(p.variants||['Reguler']).map(v=>`<option value="${v}">${v}</option>`).join('')}</select><div class="prod-row__foot"><span class="prod-row__price">${rp(p.price)}</span><button class="btn btn--copper" style="padding:7px 14px;font-size:12.5px;" onclick="addToCart(${p.id})">+ Keranjang</button></div></div></div></article>`).join('')||'<p>Kopi tidak ditemukan.</p>';
     }
-    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
-
-    let content = loadJSON('bk_content', DEFAULT_CONTENT);
-    let products = loadJSON('bk_products', DEFAULT_PRODUCTS);
-    let orders = loadJSON('bk_orders', []);
-    let leads = loadJSON('bk_leads', []);
-    let cart = [];
-    let activeCat = 'all';
-
-    const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-    const toast = msg => {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('is-show');
-      setTimeout(() => el.classList.remove('is-show'), 2800);
-    };
-
-    const promoNotif = document.getElementById('promoNotif');
-    if (sessionStorage.getItem('bk_promo_closed') === '1') promoNotif.classList.add('is-hidden');
-    document.getElementById('closePromoBtn').onclick = () => {
-      promoNotif.classList.add('is-hidden');
-      sessionStorage.setItem('bk_promo_closed', '1');
-    };
-
-    function applyContent() {
-      document.getElementById('brandName').textContent = content.brandName;
-      document.getElementById('footBrand').textContent = content.brandName + ' Roastery';
-      document.getElementById('promoText').textContent = content.promoText;
-      document.getElementById('heroTag').textContent = content.heroTag;
-      document.getElementById('heroTitle').textContent = content.heroTitle;
-      document.getElementById('heroSubtitle').textContent = content.heroSubtitle;
-      document.getElementById('footAddr').textContent = content.footAddr;
-      document.getElementById('footWa').textContent = content.footWa;
-    }
-
-    function renderProducts() {
-      const q = document.getElementById('searchProd').value.toLowerCase();
-      const grid = document.getElementById('prodGrid');
-      const filtered = products.filter(p => (activeCat === 'all' || p.cat === activeCat) && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-      grid.innerHTML = filtered.map(p => `
-        <article class="prod-card">
-          <div class="prod-card__img">
-            <span class="prod-card__cat">${p.cat}</span>
-            <img src="${p.img}" alt="${p.name}">
-          </div>
-          <div class="prod-card__body">
-            <h3 class="prod-card__title">${p.name}</h3>
-            <p class="prod-card__desc">${p.desc}</p>
-            <select class="prod-card__var" id="var-${p.id}">
-              ${(p.variants || ['Reguler']).map(v => `<option value="${v}">${v}</option>`).join('')}
-            </select>
-            <div class="prod-card__foot">
-              <span class="prod-card__price">${rp(p.price)}</span>
-              <button class="btn btn--primary" style="padding:9px 16px;font-size:13px;" onclick="addToCart(${p.id})">+ Keranjang</button>
-            </div>
-          </div>
-        </article>
-      `).join('') || '<p style="color:var(--muted);">Kopi tidak ditemukan.</p>';
-    }
-
-    window.addToCart = id => {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const sel = document.getElementById('var-' + id);
-      const variant = sel ? sel.value : 'Reguler';
-      const existing = cart.find(c => c.id === id && c.variant === variant);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: p.price, variant, qty: 1 });
-      renderCart();
-      toast(p.name + ' masuk ke keranjang');
-    };
-
-    function renderCart() {
-      const count = cart.reduce((s, c) => s + c.qty, 0);
-      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-      document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartTotal').textContent = rp(total);
-      const wrap = document.getElementById('cartItems');
-      if (!cart.length) { wrap.innerHTML = '<p style="color:var(--muted);padding:20px 0;">Keranjang masih kosong.</p>'; return; }
-      wrap.innerHTML = cart.map((c, i) => `
-        <div class="cart-item">
-          <div>
-            <strong style="font-size:14px;display:block;">${c.name}</strong>
-            <span style="font-size:12px;color:var(--muted);">${c.variant} • ${rp(c.price)}</span>
-          </div>
-          <div class="qty-ctrl">
-            <button class="qty-btn" onclick="chgQty(${i},-1)">-</button>
-            <span>${c.qty}</span>
-            <button class="qty-btn" onclick="chgQty(${i},1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.chgQty = (i, d) => {
-      cart[i].qty += d;
-      if (cart[i].qty <= 0) cart.splice(i, 1);
-      renderCart();
-    };
-
-    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartBackdrop').classList.add('is-open');
-    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartBackdrop').classList.remove('is-open');
-
-    document.getElementById('checkoutForm').onsubmit = e => {
-      e.preventDefault();
-      if (!cart.length) return toast('Keranjang masih kosong.');
-      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-      orders.unshift({
-        id: 'BK-' + String(Date.now()).slice(-5),
-        customer: document.getElementById('ordName').value,
-        wa: document.getElementById('ordWa').value,
-        address: document.getElementById('ordAddr').value,
-        items: cart.map(c => `${c.name} (${c.variant}) x${c.qty}`).join(', '),
-        total,
-        status: 'Baru',
-        date: new Date().toLocaleDateString('id-ID')
-      });
-      saveJSON('bk_orders', orders);
-      cart = [];
-      renderCart();
-      e.target.reset();
-      document.getElementById('cartBackdrop').classList.remove('is-open');
-      toast('Pesanan berhasil dibuat & tersimpan ke Panel Admin.');
-    };
-
-    document.getElementById('leadForm').onsubmit = e => {
-      e.preventDefault();
-      leads.unshift({
-        id: 'LD-' + String(Date.now()).slice(-4),
-        name: document.getElementById('leadName').value,
-        wa: document.getElementById('leadWa').value,
-        type: document.getElementById('leadType').value,
-        budget: document.getElementById('leadBudget').value || '-',
-        note: document.getElementById('leadNote').value || '-',
-        date: new Date().toLocaleDateString('id-ID')
-      });
-      saveJSON('bk_leads', leads);
-      e.target.reset();
-      toast('Permintaan suplai terkirim! Tim kami segera menghubungi Anda.');
-    };
-
-    document.getElementById('catTabs').onclick = e => {
-      const btn = e.target.closest('.tab');
-      if (!btn) return;
-      document.querySelectorAll('#catTabs .tab').forEach(t => t.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      activeCat = btn.dataset.cat;
-      renderProducts();
-    };
-    document.getElementById('searchProd').oninput = renderProducts;
-
-    applyContent();
-    renderProducts();
-    renderCart();
+    window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const v=(document.getElementById('var-'+id)||{}).value||'Reguler';const ex=cart.find(c=>c.id===id&&c.variant===v);if(ex)ex.qty++;else cart.push({id:p.id,name:p.name,price:p.price,variant:v,qty:1});renderCart();toast(p.name+' masuk keranjang');};
+    function renderCart(){cartCount.textContent=cart.reduce((s,c)=>s+c.qty,0);cartTotal.textContent=rp(cart.reduce((s,c)=>s+c.price*c.qty,0));if(!cart.length){cartItems.innerHTML='<p style="color:var(--muted-dark);padding:20px 0;">Keranjang masih kosong.</p>';return;}cartItems.innerHTML=cart.map((c,i)=>`<div class="cart-item"><div><strong style="font-size:14px;display:block;">${c.name}</strong><span style="font-size:12px;color:var(--muted-dark);">${c.variant} • ${rp(c.price)}</span></div><div class="qty-ctrl"><button class="qty-btn" onclick="chgQty(${i},-1)">-</button><span>${c.qty}</span><button class="qty-btn" onclick="chgQty(${i},1)">+</button></div></div>`).join('');}
+    window.chgQty=(i,d)=>{cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();};
+    openCartBtn.onclick=()=>cartBackdrop.classList.add('is-open');
+    closeCartBtn.onclick=()=>cartBackdrop.classList.remove('is-open');
+    checkoutForm.onsubmit=e=>{e.preventDefault();if(!cart.length)return toast('Keranjang kosong.');orders.unshift({id:'BK-'+String(Date.now()).slice(-5),customer:ordName.value,wa:ordWa.value,address:ordAddr.value,items:cart.map(c=>`${c.name} (${c.variant}) x${c.qty}`).join(', '),total:cart.reduce((s,c)=>s+c.price*c.qty,0),status:'Baru',date:new Date().toLocaleDateString('id-ID')});saveJSON('bk_orders',orders);cart=[];renderCart();e.target.reset();cartBackdrop.classList.remove('is-open');toast('Pesanan tersimpan ke Panel Admin.');};
+    leadForm.onsubmit=e=>{e.preventDefault();leads.unshift({id:'LD-'+String(Date.now()).slice(-4),name:leadName.value,wa:leadWa.value,type:leadType.value,budget:leadBudget.value||'-',note:leadNote.value||'-',date:new Date().toLocaleDateString('id-ID')});saveJSON('bk_leads',leads);e.target.reset();toast('Permintaan sampel terkirim!');};
+    catTabs.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#catTabs .tab').forEach(t=>t.classList.remove('is-active'));b.classList.add('is-active');activeCat=b.dataset.cat;renderProducts();};
+    searchProd.oninput=renderProducts;
+    applyContent();renderProducts();renderCart();
   </script>
 </body>
 </html>
